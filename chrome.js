@@ -24,18 +24,9 @@
     uniform vec2 size;
     uniform float t;
 
-    // Several travelling waves displace a curved metal surface.
-    float surface(vec2 p) {
-      float a = sin(p.y*3.2 + t) + .5*cos(p.x*4. - t*.7);
-      float b = sin(p.x*3. + p.y*2. + a + t*.6);
-      return .25*a + .18*b + .09*sin(p.x*6. - p.y*3. + 2.*b - t)
-        + .035*cos(10.*p.y + 3.*a + 2.*b + t*.8)
-        + .014*sin(15.*p.x + 8.*p.y + 4.*b - t*.5);
-    }
     float light(float d, float width) {
       return 1. / (1. + d*d/(width*width));
     }
-    uniform bool mobile;
     // Project three interlocking, elliptical tubes. The frontmost
     // circular cross-section supplies both the depth and surface normal.
     void loopSurface(vec2 p, vec2 radii, float angle, float phase,
@@ -83,28 +74,8 @@
       return color * (0.14 + 1.05*color);
     }
     void main() {
-      if (mobile) {
-        gl_FragColor = vec4(metal(gl_FragCoord.xy/size*2. - 1.),1.);
-        return;
-      }
-      vec2 p = (gl_FragCoord.xy - size*.5) / min(size.x,size.y)*2.;
-      vec2 e = vec2(.002,0.);
-      float h = surface(p);
-      vec3 n = normalize(vec3(h-surface(p+e), h-surface(p+e.yx), e.x));
-      vec3 r = reflect(normalize(vec3(p*.25,-1.)), n);
-      // Reflected softboxes and narrow blue and lime strip lights.
-      float s = r.y + .32*r.x - .22*r.z;
-      float v = r.x - .48*r.y + .25*r.z;
-      vec3 c = vec3(.018,.028,.055);
-      c += vec3(.48,.64,.78)*light(s-.48,.18);
-      c += vec3(.9,1.,1.)*light(s-.38,.036);
-      c += vec3(.32,.52,.69)*light(v+.38,.12);
-      c += vec3(.8,.96,1.)*light(v+.48,.018);
-      c += vec3(.01,.18,1.2)*light(s+.5,.078);
-      c += vec3(.02,.76,1.)*light(s+.59,.012);
-      c += vec3(.72,1.,.015)*light(v-.72,.042);
-      c *= .62 + .38*smoothstep(-.4,.4,h);
-      gl_FragColor = vec4(c,1.);
+      vec2 p = gl_FragCoord.xy / size * 2. - 1.;
+      gl_FragColor = vec4(metal(p), 1.);
     }
   `);
   gl.linkProgram(program);
@@ -117,8 +88,6 @@
   gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
   const size = gl.getUniformLocation(program, 'size');
   const time = gl.getUniformLocation(program, 't');
-  const mobile = matchMedia('(max-width: 720px)');
-  const mode = gl.getUniformLocation(program, 'mobile');
   new ResizeObserver(() => {
     const scale = Math.min(devicePixelRatio, 1.5, 1100 / Math.max(canvas.clientWidth, canvas.clientHeight));
     canvas.width = Math.round(canvas.clientWidth * scale);
@@ -138,7 +107,6 @@
   }
   function update() {
     cancelAnimationFrame(frame);
-    gl.uniform1i(mode, mobile.matches);
     if (document.hidden) return;
     if (reduced.matches) {
       gl.uniform1f(time, 0);
@@ -148,7 +116,6 @@
     }
   }
   document.addEventListener('visibilitychange', update);
-  mobile.addEventListener('change', update);
   reduced.addEventListener('change', update);
   update();
 })();
