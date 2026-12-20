@@ -4,7 +4,7 @@
   font-weight: 100 900;
 }
 * { box-sizing: border-box }
-body, h1, p, h2 { margin: 0 }
+body, h1, p, h2, h3 { margin: 0 }
 body {
   --carbon: #171922;
   --lime: #caff00;
@@ -13,10 +13,10 @@ body {
   font-family: Inter, sans-serif;
   font-optical-sizing: none;
 }
-main {
+.hero {
   isolation: isolate;
   position: relative;
-  min-height: 100svh;
+  min-height: min(100svh, 900px);
   padding: 40px 4.3636% 60px;
 }
 .art {
@@ -33,15 +33,10 @@ main {
               linear-gradient(to right, var(--fade));
 }
 header {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-  height: 48px;
-  border-bottom: 3px solid #003dff;
-  font-size: 18px;
-  font-weight: bold;
-  text-wrap: balance;
+  font-family: "IBM Plex Mono", monospace;
+  font-weight: 500;
 }
+header span { margin-inline: .6em }
 h1 {
   margin-top: 57px;
   color: #f7f8fc;
@@ -54,7 +49,7 @@ h1 span {
   font-size: min(10vw, 134px);
   margin-top: -.05em;
 }
-.tagline { margin: 28px 0 34px 4px; font-size: 27px; line-height: 33px }
+.tagline { margin: 28px 0 34px 4px; font-size: 34px; line-height: 41px; font-weight: bold; color: #f7f8fc }
 .reserve {
   display: flex;
   align-items: center;
@@ -67,16 +62,14 @@ h1 span {
   cursor: pointer;
   padding: 0 18px;
   height: 70px;
-  width: min(280px, 100%);
+  width: min(330px, 100%);
   text-align: left;
 }
 .reserve:hover { background: #defe62 }
 .reserve:focus-visible { outline: 3px solid white; outline-offset: 5px }
 .details { margin-top: 35px; white-space: pre; font-size: 19px }
-header b { color: var(--lime); margin: 0 .3em }
 time { white-space: nowrap }
 canvas { position: absolute; inset: 0; width: 100%; height: 100% }
-.producer { white-space: nowrap }
 .countdown {
   background: #252936;
   border-radius: 12px;
@@ -101,14 +94,14 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100% }
 }
 /* Keep the booking details in view on short desktop windows. */
 @media (width > 720px) {
-  main { padding-block: min(40px, 4.45svh) min(60px, 5svh) }
+  .hero { padding-block: min(40px, 4.45svh) min(60px, 5svh) }
   header { height: min(48px, 5.4svh); font-size: clamp(14px, 2.3svh, 18px) }
   .art { top: min(90px, 10svh) }
   h1 { margin-top: min(57px, 6.3svh); font-size: min(8.364vw, 10.8svh, 112px) }
   h1 span { font-size: min(10vw, 13svh, 134px) }
   .tagline {
-    margin-block: min(28px, 3.1svh) min(34px, 3.8svh);
-    font-size: clamp(16px, 3.2svh, 27px);
+    margin-block: min(25px, 2.8svh) min(29px, 3.2svh);
+    font-size: clamp(18px, 3.8svh, 34px);
     line-height: 1.22;
   }
   .countdown {
@@ -118,10 +111,10 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100% }
   [role="timer"] { margin-top: min(10px, 1.1svh) }
   .countdown strong { font-size: min(47px, 5.5svh); line-height: 1.23 }
   .reserve { height: clamp(44px, 8svh, 70px); font-size: clamp(16px, 2.6svh, 21px) }
-  .details { margin-top: min(35px, 3.9svh); font-size: clamp(13px, 2.3svh, 19px) }
+  .details { margin-top: min(35px, 3.9svh); font-size: clamp(13px, 2.1svh, 17px) }
 }
 @media (width > 720px) and (height < 540px) {
-  main { padding-block: 2svh }
+  .hero { padding-block: 2svh }
   header { height: 25px }
   h1 { margin-top: 3svh; font-size: 9svh }
   h1 span { font-size: 11svh }
@@ -130,25 +123,17 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100% }
   .details { margin-top: 2svh }
 }
 @media (max-width: 720px) {
-  main {
+  .hero {
     display: flex;
     flex-direction: column;
+    min-height: min(100svh, 850px);
     padding: 30px min(5.58vw, 32px) max(52px, env(safe-area-inset-bottom));
   }
-  header {
-    justify-content: flex-start;
-    gap: .5em;
-    height: 38px;
-    border-width: 2px;
-    font-size: min(3.48vw, 15px);
-    line-height: 18px;
-    white-space: nowrap;
-  }
-  header b { margin: 0 }
-  header time::before { content: "/"; margin-right: .5em }
+  header { height: 38px; font-size: 12px }
+  header span { margin: 0 }
   h1 { margin-top: 37px; font-size: min(13.954vw, 76px) }
   h1 span { margin: 0; font-size: min(12.326vw, 67px); line-height: 1.208 }
-  .tagline { margin: 0 0 3px; font-size: min(4.42vw, 24px); line-height: 1.21 }
+  .tagline { margin: 0 0 -2px; font-size: min(5.35vw, 28px); line-height: 1.21 }
   .art {
     position: relative;
     inset: auto;
@@ -168,5 +153,39 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100% }
   }
   .countdown strong { font-size: min(8.38vw, 36px); line-height: 44px }
   .reserve { width: 100%; height: 58px; border-radius: 10px; font-size: 16px }
-  .details { margin-top: 17px; font-size: min(3.8vw, 13px); line-height: 16px }
+  .details { margin-top: 17px; font-size: min(3.5vw, 12px); line-height: 16px }
+}
+
+.program {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px;
+  padding: 31px 4.3636% 72px;
+  line-height: 1.22;
+}
+.program h2, .program > p { grid-column: 1 / -1 }
+.program h2 { font-size: 22px; color: #f7f8fc }
+.program article {
+  display: grid;
+  gap: 6px;
+  padding: 16px;
+  border-radius: 10px;
+  background: #252936;
+  font-size: 19px;
+}
+.program strong { color: var(--lime); font-size: 14px }
+.program h3 { color: #f7f8fc; font-size: min(3.28vw, 36px) }
+.program article:last-of-type h3 { color: var(--lime) }
+.program > p { color: var(--lime); font-size: 18px; font-weight: bold; text-transform: uppercase }
+@media (max-width: 720px) {
+  .program {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 3px min(5.58vw, 32px) max(60px, env(safe-area-inset-bottom));
+  }
+  .program h2 { font-size: 20px }
+  .program article { font-size: 16px }
+  .program strong { font-size: 11px }
+  .program h3 { font-size: min(7.6vw, 25px) }
+  .program > p { font-size: 15px; text-transform: none }
 }
