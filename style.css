@@ -25,7 +25,6 @@ main {
   inset: 90px 0 0 44%;
   --fade: var(--carbon), rgb(23 25 34 / 96%) 42%, rgb(23 25 34 / 18%) 72%, transparent;
 }
-.art img { width: 100%; height: 100%; object-fit: cover; position: absolute }
 .art::after {
   content: "";
   position: absolute;
@@ -77,9 +76,6 @@ h1 span {
 header b { color: var(--lime); margin: 0 .3em }
 time { white-space: nowrap }
 canvas { position: absolute; inset: 0; width: 100%; height: 100% }
-@media (prefers-reduced-motion: reduce) {
-  canvas { display: none }
-}
 .producer { white-space: nowrap }
 .countdown {
   background: #252936;
@@ -107,7 +103,7 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100% }
 @media (width > 720px) {
   main { padding-block: min(40px, 4.45svh) min(60px, 5svh) }
   header { height: min(48px, 5.4svh); font-size: clamp(14px, 2.3svh, 18px) }
-  .art { top: min(90px, 10svh) }
+  .art { top: min(90px, 10svh); background: url(chrome.png) center / cover }
   h1 { margin-top: min(57px, 6.3svh); font-size: min(8.364vw, 10.8svh, 112px) }
   h1 span { font-size: min(10vw, 13svh, 134px) }
   .tagline {
@@ -159,8 +155,6 @@ canvas { position: absolute; inset: 0; width: 100%; height: 100% }
     flex: 1 0 min(55vw, 260px);
     margin: 0 max(-5.58vw, -32px) -22px;
   }
-  .art img { inset: 0 }
-  .art canvas { mix-blend-mode: screen; opacity: .32 }
   .art::after {
     z-index: 1;
     background: linear-gradient(var(--carbon), transparent 21.65%, transparent 71%, var(--carbon));
