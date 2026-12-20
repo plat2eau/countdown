@@ -1,0 +1,178 @@
+@font-face {
+  font-family: Inter;
+  src: url(InterVariable.woff2) format("woff2");
+  font-weight: 100 900;
+}
+* { box-sizing: border-box }
+body, h1, p, h2 { margin: 0 }
+body {
+  --carbon: #171922;
+  --lime: #caff00;
+  background: var(--carbon);
+  color: #c7cddc;
+  font-family: Inter, sans-serif;
+  font-optical-sizing: none;
+}
+main {
+  isolation: isolate;
+  position: relative;
+  min-height: 100svh;
+  padding: 40px 4.3636% 60px;
+}
+.art {
+  position: absolute;
+  z-index: -1;
+  inset: 90px 0 0 44%;
+  --fade: var(--carbon), rgb(23 25 34 / 96%) 42%, rgb(23 25 34 / 18%) 72%, transparent;
+}
+.art img { width: 100%; height: 100%; object-fit: cover; position: absolute }
+.art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom, var(--fade)) top / 100% 45.062% no-repeat,
+              linear-gradient(to right, var(--fade));
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  height: 48px;
+  border-bottom: 3px solid #003dff;
+  font-size: 18px;
+  font-weight: bold;
+  text-wrap: balance;
+}
+h1 {
+  margin-top: 57px;
+  color: #f7f8fc;
+  font-size: min(8.364vw, 112px);
+  line-height: 1.2;
+}
+h1 span {
+  display: block;
+  color: var(--lime);
+  font-size: min(10vw, 134px);
+  margin-top: -.05em;
+}
+.tagline { margin: 28px 0 34px 4px; font-size: 27px; line-height: 33px }
+.reserve {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+  background: var(--lime);
+  color: var(--carbon);
+  font: bold 21px Inter, sans-serif;
+  border: none;
+  border-radius: 12px;
+  cursor: pointer;
+  padding: 0 18px;
+  height: 70px;
+  width: min(280px, 100%);
+  text-align: left;
+}
+.reserve:hover { background: #defe62 }
+.reserve:focus-visible { outline: 3px solid white; outline-offset: 5px }
+.details { margin-top: 35px; white-space: pre; font-size: 19px }
+header b { color: var(--lime); margin: 0 .3em }
+time { white-space: nowrap }
+canvas { position: absolute; inset: 0; width: 100%; height: 100% }
+@media (prefers-reduced-motion: reduce) {
+  canvas { display: none }
+}
+.producer { white-space: nowrap }
+.countdown {
+  background: #252936;
+  border-radius: 12px;
+  width: 504px;
+  margin-bottom: 48px;
+  padding: 16px;
+  font: bold 12px/15px Inter, sans-serif;
+}
+[role="timer"] {
+  display: flex;
+  justify-content: space-between;
+  margin-top: 10px;
+  text-align: center;
+}
+[role="timer"] span { width: 22.2% }
+.countdown strong {
+  display: block;
+  color: var(--lime);
+  font-size: 47px;
+  line-height: 58px;
+  margin-bottom: 2px;
+}
+/* Keep the booking details in view on short desktop windows. */
+@media (width > 720px) {
+  main { padding-block: min(40px, 4.45svh) min(60px, 5svh) }
+  header { height: min(48px, 5.4svh); font-size: clamp(14px, 2.3svh, 18px) }
+  .art { top: min(90px, 10svh) }
+  h1 { margin-top: min(57px, 6.3svh); font-size: min(8.364vw, 10.8svh, 112px) }
+  h1 span { font-size: min(10vw, 13svh, 134px) }
+  .tagline {
+    margin-block: min(28px, 3.1svh) min(34px, 3.8svh);
+    font-size: clamp(16px, 3.2svh, 27px);
+    line-height: 1.22;
+  }
+  .countdown {
+    margin-bottom: min(48px, 5.3svh);
+    padding-block: min(16px, 1.8svh);
+  }
+  [role="timer"] { margin-top: min(10px, 1.1svh) }
+  .countdown strong { font-size: min(47px, 5.5svh); line-height: 1.23 }
+  .reserve { height: clamp(44px, 8svh, 70px); font-size: clamp(16px, 2.6svh, 21px) }
+  .details { margin-top: min(35px, 3.9svh); font-size: clamp(13px, 2.3svh, 19px) }
+}
+@media (width > 720px) and (height < 540px) {
+  main { padding-block: 2svh }
+  header { height: 25px }
+  h1 { margin-top: 3svh; font-size: 9svh }
+  h1 span { font-size: 11svh }
+  .tagline { margin-block: 1.5svh }
+  .countdown { margin-bottom: 3svh }
+  .details { margin-top: 2svh }
+}
+@media (max-width: 720px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    padding: 30px min(5.58vw, 32px) max(52px, env(safe-area-inset-bottom));
+  }
+  header {
+    justify-content: flex-start;
+    gap: .5em;
+    height: 38px;
+    border-width: 2px;
+    font-size: min(3.48vw, 15px);
+    line-height: 18px;
+    white-space: nowrap;
+  }
+  header b { margin: 0 }
+  header time::before { content: "/"; margin-right: .5em }
+  h1 { margin-top: 37px; font-size: min(13.954vw, 76px) }
+  h1 span { margin: 0; font-size: min(12.326vw, 67px); line-height: 1.208 }
+  .tagline { margin: 0 0 3px; font-size: min(4.42vw, 24px); line-height: 1.21 }
+  .art {
+    position: relative;
+    inset: auto;
+    flex: 1 0 min(55vw, 260px);
+    margin: 0 max(-5.58vw, -32px) -22px;
+  }
+  .art img { inset: 0 }
+  .art canvas { mix-blend-mode: screen; opacity: .32 }
+  .art::after {
+    z-index: 1;
+    background: linear-gradient(var(--carbon), transparent 21.65%, transparent 71%, var(--carbon));
+  }
+  .countdown {
+    width: 100%;
+    padding: 14px;
+    margin: -142px 0 32px;
+    font-size: 11px;
+    line-height: 13px;
+  }
+  .countdown strong { font-size: min(8.38vw, 36px); line-height: 44px }
+  .reserve { width: 100%; height: 58px; border-radius: 10px; font-size: 16px }
+  .details { margin-top: 17px; font-size: min(3.8vw, 13px); line-height: 16px }
+}
