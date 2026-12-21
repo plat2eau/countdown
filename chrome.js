@@ -1,5 +1,7 @@
 (() => {
-  const canvas = document.querySelector('.art canvas');
+  function initLiquidChrome() {
+    document.querySelectorAll('.art canvas:not([data-chrome-ready])').forEach((canvas) => {
+    canvas.dataset.chromeReady = 'true';
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const gl = canvas.getContext('webgl', { antialias: false });
   if (!gl) return;
@@ -22,6 +24,7 @@
   shader(gl.FRAGMENT_SHADER, `
     precision highp float;
     uniform vec2 size;
+    uniform float preserveAspect;
     uniform float t;
 
     float light(float d, float width) {
@@ -75,6 +78,8 @@
     }
     void main() {
       vec2 p = gl_FragCoord.xy / size * 2. - 1.;
+      p.x *= mix(1., size.x / size.y, preserveAspect);
+      p *= mix(1., 1.35 * size.y / size.x, preserveAspect);
       gl_FragColor = vec4(metal(p), 1.);
     }
   `);
@@ -87,6 +92,8 @@
   gl.enableVertexAttribArray(position);
   gl.vertexAttribPointer(position, 2, gl.FLOAT, false, 0, 0);
   const size = gl.getUniformLocation(program, 'size');
+  const preserveAspect = gl.getUniformLocation(program, 'preserveAspect');
+  gl.uniform1f(preserveAspect, canvas.closest('.pass-header-edge') ? 1 : 0);
   const time = gl.getUniformLocation(program, 't');
   new ResizeObserver(() => {
     const scale = Math.min(devicePixelRatio, 1.5, 1100 / Math.max(canvas.clientWidth, canvas.clientHeight));
@@ -118,4 +125,8 @@
   document.addEventListener('visibilitychange', update);
   reduced.addEventListener('change', update);
   update();
+  });
+  }
+  window.initLiquidChrome = initLiquidChrome;
+  initLiquidChrome();
 })();

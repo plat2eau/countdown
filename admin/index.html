@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#171922">
+  <title>Backyard HQ · Event management</title>
+  <link rel="stylesheet" href="admin.css">
+  <script defer src="admin.js"></script>
+</head>
+<body>
+  <aside class="sidebar">
+    <a class="brand" href="#dashboard">BACKYARD <b>HQ</b></a><small>Event management</small>
+    <label class="event-picker">ACTIVE EVENT<select id="event-select"></select></label>
+    <p class="nav-label">WORKSPACE</p>
+    <nav><button data-view="dashboard" class="active">Dashboard</button><button data-view="tickets">Tickets</button><button data-view="categories">Ticket categories</button><button data-view="entitlements">Entitlements</button></nav>
+    <div class="profile"><span>AS</span><div><b>Event administrator</b><small>Backyard HQ</small></div></div>
+  </aside>
+  <main class="main">
+    <header class="topline"><div><small id="crumb">THE COUNTDOWN / BACKYARD HQ</small><h1 id="view-title">Dashboard</h1><p id="event-subtitle"></p></div><button class="primary" id="issue-button">＋ Issue ticket</button></header>
+    <section id="dashboard-view" class="view"></section>
+    <section id="tickets-view" class="view hidden"></section>
+    <section id="categories-view" class="view hidden"></section>
+    <section id="entry-view" class="view hidden"></section>
+    <section id="entitlements-view" class="view hidden"></section>
+    <section id="ticket-editor-view" class="view hidden"></section>
+    <section id="ticket-detail-view" class="view hidden"></section>
+    <section id="customer-pass-view" class="view hidden"></section>
+  </main>
+  <dialog id="category-dialog"><form method="dialog" id="category-form"><div class="dialog-head"><div><small>EVENT CONFIGURATION</small><h2 id="category-dialog-title">Add category</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div><label>Category name<input name="name" required maxlength="40" placeholder="e.g. VIP pass"></label><label>Category capacity<input name="capacity" type="number" min="1" value="20"></label><label class="check-label"><input name="unlimited" type="checkbox"> No category limit; count toward event total</label><div class="section-label">ENTITLEMENTS</div><div id="entitlement-fields"></div><button type="button" class="secondary" id="add-entitlement">＋ Add entitlement</button><menu><button class="secondary" value="cancel">Cancel</button><button class="primary" value="save">Save category</button></menu></form></dialog>
+  <dialog id="ticket-dialog"><form method="dialog" id="ticket-form"><div class="dialog-head"><div><small>GUEST MANAGEMENT</small><h2>Issue ticket</h2></div><button class="icon-button" value="cancel" aria-label="Close">×</button></div><label>Guest name<input name="guest" required maxlength="80"></label><label>Phone number<input name="contact" type="tel" inputmode="tel" autocomplete="tel" required maxlength="20" placeholder="+91 98765 43210"></label><label>Ticket category<select name="category" required></select></label><label>Food preference<select name="food"><option value="">Choose food preference</option><option value="Vegetarian">Vegetarian</option><option value="Non-vegetarian">Non-vegetarian</option><option value="Eggetarian">Eggetarian</option></select></label><menu><button class="secondary" value="cancel">Cancel</button><button class="primary" value="save">Issue ticket</button></menu></form></dialog>
+  <dialog id="ticket-detail"></dialog>
+  <dialog id="entitlement-dialog"><form id="entitlement-form"><div class="dialog-head"><div><small>EVENT CONFIGURATION</small><h2 id="entitlement-dialog-title">Add entitlement</h2></div><button class="icon-button" type="button" data-close-entitlement aria-label="Close">×</button></div><label>Entitlement name<input name="name" required maxlength="60" placeholder="e.g. Welcome drink"></label><menu><button class="secondary" type="button" data-close-entitlement>Cancel</button><button class="primary" type="submit" value="save">Save entitlement</button></menu></form></dialog>
+</body>
+</html>
