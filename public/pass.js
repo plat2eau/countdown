@@ -28,11 +28,6 @@ async function load(){
       </section>
     </div>
     <p class="pass-scan-note">Scan QR code at entry</p>
-    <section class="dj-prompt">
-      <small>LIVE NOW · ROUND 03</small>
-      <h2>Take over the deck</h2>
-      <p>Bid to pick the next track &nbsp;→</p>
-    </section>
     <section class="pass-entitlements">
       <h2>Your entitlements</h2>
       <p class="helper">${claimed} of ${items.length} claimed · ${esc(pass.category_name||'Pass')}</p>
